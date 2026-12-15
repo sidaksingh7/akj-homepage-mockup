@@ -309,12 +309,67 @@
   body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
   body.bd-heavy .slide::before{filter:blur(14px) brightness(.5)}
   @media (max-width:1000px){ body.fit-whole .slide img{position:static;width:100%;height:100%;max-width:none;object-fit:cover} body.fit-whole .slide::before{opacity:0} }
+  /* ---------- phone layout ---------- */
+  .opts-toggle{display:none}
+  @media (max-width:1000px){
+    /* options bar folds away behind one button */
+    .ribbon{padding:8px 12px;gap:8px;text-align:center}
+    .opts-toggle{display:inline-block;border:1px solid rgba(217,189,132,.6);background:rgba(233,220,192,.1);color:var(--beige);border-radius:999px;padding:5px 14px;font:500 13px "Open Sans";cursor:pointer}
+    .ribbon .opts{display:none}
+    body.opts-open .ribbon .opts{display:flex;gap:10px}
+    .ribbon .grp{flex-wrap:wrap;justify-content:center}
+
+    /* header: logo left, LIVE + Log in right, menu pills scroll sideways underneath */
+    body .bar,body.hdr-center .bar,body.top-band .bar,body.top-band.hdr-center .bar{flex-wrap:wrap;gap:10px 8px;padding:10px 14px 12px}
+    body .brand,body.hdr-center .brand,body.top-band.hdr-center .brand{position:static;transform:none;margin:0}
+    body .brand .word,body.hdr-center .brand .word{display:inline;font-size:17px}
+    body .logo img,body.hdr-center .logo img,body.hdr-center .brand .logo img{height:46px}
+    body.hdr-center .logo,body.top-band.hdr-center .logo{padding:3px;box-shadow:none}
+    body .right,body.hdr-center .right,body.top-band.hdr-center .right{position:static;margin-left:auto;border:0;padding:0;gap:6px}
+    .live-pill,.btn-ghost{padding:5px 11px;font-size:12.5px}
+    body .navs,body.hdr-center .navs{display:flex!important;order:3;flex:0 0 100%;gap:8px;padding:0 0 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .navs::-webkit-scrollbar{display:none}
+    body .navs nav,body.hdr-center .navs nav{flex:none;display:flex;gap:8px!important}
+    .navs nav a{white-space:nowrap;padding:6px 12px!important;font-size:13px}
+    .navs nav a .ic{display:inline-block!important}
+    body.stuck .logo img,body.stuck.hdr-center .logo img{height:36px}
+    body.stuck .bar,body.stuck.hdr-center .bar{padding:6px 14px 8px}
+    body.stuck .brand .word{font-size:15px}
+
+    /* photo + panel */
+    .slides,body.top-band .slides{min-height:230px}
+    .caption .gur{font-size:22px}
+    .caption a{padding:6px 14px;font-size:13px}
+    .panel-body{padding:14px}
+
+    /* sections */
+    main{padding:24px 14px 40px}
+    main section{margin-bottom:40px}
+    section h2{font-size:21px}
+    .bb-text h2{font-size:23px}
+    .books-band{padding:18px 16px;gap:18px}
+    .bb-books{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+    .bk{scroll-snap-align:start}
+    .bk-cover{aspect-ratio:3/4}
+    .bk-cover b{font-size:16px}
+    .lit-grid{gap:10px}
+    .lit{aspect-ratio:4/3}
+    .lit-t small{display:none}
+    .lit-t{left:12px;bottom:10px}
+    .lit-t b{font-size:16px}
+    .lit-go{width:24px;height:24px;right:10px;bottom:10px;font-size:11px}
+    .sec-head{flex-wrap:wrap}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:8px}
+    .gal-grid a:first-child{grid-column:span 2;grid-row:span 2}
+    .prog-row{gap:14px}
+  }
 </style>
 </head>
 <body>
 
 <div class="ribbon">
   <span><b>Design mockup</b> for new.akj.org — not the real site. Flip the options to compare. <a href="feedback.html">Feedback notes</a></span>
+  <button class="opts-toggle" type="button">Design options ▾</button>
   <div class="opts">
     <span class="grp"><small>Logo</small><span class="seg"><button data-k="logo" data-v="seal">Round seal</button><button data-k="logo" data-v="khanda">Khanda</button></span></span>
     <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
@@ -474,6 +529,8 @@
     document.body.classList.toggle('stuck',stuck);
   }
   addEventListener('scroll',onScroll,{passive:true});
+
+  document.querySelector('.opts-toggle').onclick=e=>{const o=document.body.classList.toggle('opts-open');e.target.textContent=o?'Hide options ▴':'Design options ▾'};
 
   // design options (saved in the link, so a view can be shared)
   const defs={logo:'seal',header:'center',menu:'top',top:'band',layout:'overlay',fit:'whole',bd:'photo',pat:'shaheeds-soft',pp:'soft',photo:'2'};
