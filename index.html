@@ -476,7 +476,7 @@
   addEventListener('scroll',onScroll,{passive:true});
 
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'center',menu:'top',top:'band',layout:'overlay',fit:'whole',bd:'photo',pat:'off',pp:'soft',photo:'2'};
+  const defs={logo:'seal',header:'center',menu:'top',top:'band',layout:'overlay',fit:'whole',bd:'photo',pat:'shaheeds-soft',pp:'soft',photo:'2'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
