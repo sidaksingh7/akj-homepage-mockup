@@ -245,6 +245,7 @@
   .panel::before{content:"";position:absolute;inset:-6px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
     background:url(panel-photo.webp) center bottom/100% 100% no-repeat;filter:blur(7px) brightness(.55) saturate(.9)}
   body.pp-on .panel::before{opacity:.75}
+  body.pp-soft .panel::before{opacity:.9;filter:blur(2.5px) brightness(.5) saturate(.9)}
   /* menu icons: only in the damask band */
   .navs nav a .ic{display:none;vertical-align:-2px;margin-right:7px;opacity:.85}
   body.top-band .navs nav a .ic{display:inline-block}
@@ -323,7 +324,7 @@
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
     <span class="grp"><small>Backdrop</small><span class="seg"><button data-k="bd" data-v="photo">Photo blur</button><button data-k="bd" data-v="soft">Shaheeds soft</button><button data-k="bd" data-v="heavy">Shaheeds blurred</button></span></span>
     <span class="grp"><small>Pattern</small><span class="seg"><button data-k="pat" data-v="off">Off</button><button data-k="pat" data-v="on">Damask</button><button data-k="pat" data-v="shaheeds-soft">Shaheeds soft</button><button data-k="pat" data-v="shaheeds">Shaheeds blurred</button></span></span>
-    <span class="grp"><small>Panel photo</small><span class="seg"><button data-k="pp" data-v="off">Off</button><button data-k="pp" data-v="on">Darbar Sahib</button></span></span>
+    <span class="grp"><small>Panel photo</small><span class="seg"><button data-k="pp" data-v="off">Off</button><button data-k="pp" data-v="soft">Darbar Sahib soft</button><button data-k="pp" data-v="on">Darbar Sahib blurred</button></span></span>
     <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
   </div>
 </div>
@@ -487,7 +488,8 @@
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.body.classList.toggle('pat-on',st.pat==='on');
-    document.body.classList.toggle('pp-on',st.pp==='on');
+    document.body.classList.toggle('pp-on',st.pp==='on'||st.pp==='soft');
+    document.body.classList.toggle('pp-soft',st.pp==='soft');
     document.body.classList.toggle('pat-shaheeds',st.pat==='shaheeds');
     document.body.classList.toggle('pat-shaheeds-soft',st.pat==='shaheeds-soft');
     document.body.classList.toggle('bd-soft',st.bd==='soft');
