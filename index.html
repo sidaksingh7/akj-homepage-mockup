@@ -29,7 +29,8 @@
   .ribbon .grp small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(233,220,192,.7)}
   .ribbon .seg{display:inline-flex;border:1px solid rgba(233,220,192,.3);border-radius:999px;overflow:hidden}
   .ribbon .seg button{border:0;background:transparent;padding:4px 12px;font:inherit;cursor:pointer;color:inherit}
-  .ribbon .seg button.on{background:rgba(233,220,192,.16);color:var(--beige)}
+  .ribbon .seg button{border-radius:999px}
+  .ribbon .seg button.on{background:rgba(233,220,192,.12);color:var(--beige);box-shadow:inset 0 0 0 1px rgba(217,189,132,.8)}
 
   /* hero: photo is full-bleed, everything else floats on it */
   .hero-wrap{position:relative;overflow:hidden}
@@ -244,6 +245,27 @@
   .panel::before{content:"";position:absolute;inset:-6px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
     background:url(panel-photo.webp) center bottom/100% 100% no-repeat;filter:blur(7px) brightness(.55) saturate(.9)}
   body.pp-on .panel::before{opacity:.75}
+  /* menu icons: only in the damask band */
+  .navs nav a .ic{display:none;vertical-align:-2px;margin-right:7px;opacity:.85}
+  body.top-band .navs nav a .ic{display:inline-block}
+  /* Damask band: the header becomes its own bar above the photo */
+  body.top-band header{position:relative;background:linear-gradient(180deg,rgba(var(--navy-rgb),.9),rgba(var(--navy-rgb),.78));isolation:isolate}
+  body.top-band header::before{content:"";position:absolute;inset:0;z-index:-1;background:url(damask-tile-hd.webp) 0 0/150px 150px repeat;opacity:.55}
+  body.top-band header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:linear-gradient(90deg,rgba(217,189,132,0),rgba(217,189,132,.75) 15%,rgba(217,189,132,.75) 85%,rgba(217,189,132,0))}
+  body.top-band .bar{padding:18px 24px 20px}
+  body.top-band.hdr-center .bar{padding-bottom:22px}
+  body.top-band .navs nav a{background:rgba(var(--navy-rgb),.45);border-color:rgba(233,220,192,.22);padding:7px 16px}
+  body.top-band .right{padding-left:18px;border-left:1px solid rgba(233,220,192,.25)}
+  body.top-band.hdr-center .right{top:20px}
+  body.top-band.hdr-center .brand{top:12px;z-index:12}
+  body.top-band.hdr-center .logo{background:var(--navy);border:2px solid rgba(217,189,132,.75);box-shadow:0 0 0 5px rgba(var(--navy-rgb),.9),0 8px 24px rgba(0,0,0,.45)}
+  body.top-band .l-seal{background:transparent}
+  body.top-band .panel{padding-top:4px}
+  body.top-band.overlay .panel{top:24px}
+  body.top-band .hero{min-height:580px}
+  body.top-band.fit-whole .slide img{top:0;height:100%}
+  @media (max-width:1000px){ body.top-band .right{border:0;padding:0} body.top-band.hdr-center .right{top:14px} }
   /* Shaheeds collage as the backdrop behind the whole photo */
   body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
   body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
@@ -258,6 +280,7 @@
   <div class="opts">
     <span class="grp"><small>Logo</small><span class="seg"><button data-k="logo" data-v="seal">Round seal</button><button data-k="logo" data-v="khanda">Khanda</button></span></span>
     <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
+    <span class="grp"><small>Top bar</small><span class="seg"><button data-k="top" data-v="over">Over photo</button><button data-k="top" data-v="band">Damask band</button></span></span>
     <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
     <span class="grp"><small>Backdrop</small><span class="seg"><button data-k="bd" data-v="photo">Photo blur</button><button data-k="bd" data-v="soft">Shaheeds soft</button><button data-k="bd" data-v="heavy">Shaheeds blurred</button></span></span>
@@ -272,8 +295,8 @@
   <div class="bar">
     <a class="brand" href="#"><span class="logo"><img class="l-seal" src="seal.png" alt="Akhand Kirtani Jatha"><img class="l-khanda" src="https://new.akj.org/images/main-logo.png" alt="AKJ"></span><span class="word">AKJ.Org</span></a>
     <div class="navs">
-      <nav class="nav-l"><a href="#">Programs</a><a href="#">Keertan</a><a href="#">Radio</a></nav>
-      <nav class="nav-r"><a href="#">Shabad search</a><a href="#">Literature</a><a href="#">Gallery</a></nav>
+      <nav class="nav-l"><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programs</a><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Keertan</a><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg>Radio</a></nav>
+      <nav class="nav-r"><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Shabad search</a><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Literature</a><a href="#"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5L5 20"/></svg>Gallery</a></nav>
     </div>
     <div class="right">
       <a class="live-pill" href="#"><i></i>LIVE</a>
@@ -404,12 +427,13 @@
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',bd:'photo',pat:'off',pp:'off',photo:'auto'};
+  const defs={logo:'seal',header:'left',top:'over',layout:'side',fit:'fill',bd:'photo',pat:'off',pp:'off',photo:'auto'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
     document.body.classList.toggle('logo-khanda',st.logo==='khanda');
     document.body.classList.toggle('hdr-center',st.header==='center');
+    document.body.classList.toggle('top-band',st.top==='band');
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.body.classList.toggle('pat-on',st.pat==='on');
