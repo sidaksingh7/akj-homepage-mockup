@@ -241,8 +241,8 @@
   body.pat-on main section h2,body.pat-shaheeds main section h2,body.pat-shaheeds-soft main section h2{text-shadow:0 2px 12px rgba(0,0,0,.5)}
   /* blurred Darbar Sahib photo inside the keertan panel */
   .panel{isolation:isolate;overflow:hidden}
-  .panel::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
-    background:url(panel-photo.webp) center 30%/cover no-repeat;filter:blur(7px) brightness(.55) saturate(.9)}
+  .panel::before{content:"";position:absolute;inset:-6px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
+    background:url(panel-photo.webp) center bottom/100% 100% no-repeat;filter:blur(7px) brightness(.55) saturate(.9)}
   body.pp-on .panel::before{opacity:.75}
   /* Shaheeds collage as the backdrop behind the whole photo */
   body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
