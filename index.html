@@ -266,6 +266,43 @@
   body.top-band .hero{min-height:580px}
   body.top-band.fit-whole .slide img{top:0;height:100%}
   @media (max-width:1000px){ body.top-band .right{border:0;padding:0} body.top-band.hdr-center .right{top:14px} }
+  /* pinned top menu while scrolling */
+  body.stuck header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(var(--navy-rgb),.78);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(0,0,0,.35);animation:drop .3s ease}
+  @keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+  body.stuck .bar{padding-top:10px;padding-bottom:10px}
+  body.stuck.hdr-center .brand{top:4px}
+  body.stuck.hdr-center .logo{padding:4px}
+  body.stuck.hdr-center .logo img{height:62px}
+  body.stuck.hdr-center .bar{padding-bottom:12px}
+  body.stuck.hdr-center .right{top:10px}
+  body.stuck.top-band .hero-wrap{padding-top:var(--hh)}
+  body.stuck.top-band header{background:linear-gradient(180deg,rgba(var(--navy-rgb),.92),rgba(var(--navy-rgb),.82))}
+
+  /* side menu: logo and links in a pinned column on the left */
+  @media (min-width:1001px){
+  body.menu-side{padding-left:236px}
+  body.menu-side header{position:fixed;top:0;bottom:0;left:0;width:236px;z-index:60;
+    background:linear-gradient(180deg,rgba(var(--navy-rgb),.94),rgba(var(--navy-rgb),.86));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  body.menu-side header::before{content:"";position:absolute;inset:0;z-index:-1;background:url(damask-tile-hd.webp) 0 0/150px 150px repeat;opacity:.45}
+  body.menu-side header::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;left:auto;height:auto;
+    background:linear-gradient(180deg,rgba(217,189,132,0),rgba(217,189,132,.7) 15%,rgba(217,189,132,.7) 85%,rgba(217,189,132,0))}
+  body.menu-side .bar{height:100%;flex-direction:column;align-items:stretch;gap:22px;padding:26px 18px}
+  body.menu-side .brand,body.menu-side.hdr-center .brand{position:static;transform:none;flex-direction:column;gap:8px;align-self:center;text-align:center}
+  body.menu-side .brand .word,body.menu-side.hdr-center .brand .word{display:block;font-size:18px}
+  body.menu-side .logo img,body.menu-side.hdr-center .logo img{height:110px}
+  body.menu-side.hdr-center .logo,body.menu-side .logo{padding:6px;border-radius:50%;background:var(--navy);border:2px solid rgba(217,189,132,.7)}
+  body.menu-side .navs,body.menu-side.hdr-center .navs{display:flex;flex-direction:column;gap:8px;padding:0;flex:none}
+  body.menu-side .navs nav{flex-direction:column;gap:8px!important}
+  body.menu-side .navs nav a{display:flex;align-items:center;border-radius:12px;padding:10px 14px}
+  body.menu-side .navs nav a .ic{display:inline-block}
+  body.menu-side .right,body.menu-side.hdr-center .right{position:static;margin-top:auto;flex-direction:column;align-items:stretch;border:0;padding:0}
+  body.menu-side .right a{text-align:center;justify-content:center}
+  body.menu-side .panel{padding-top:4px}
+  body.menu-side.overlay .panel{top:24px}
+  body.menu-side .ribbon{margin-left:-236px;padding-left:252px}
+  body.menu-side.fit-whole .slide img{top:0;height:100%}
+  }
   /* Shaheeds collage as the backdrop behind the whole photo */
   body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
   body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
@@ -280,6 +317,7 @@
   <div class="opts">
     <span class="grp"><small>Logo</small><span class="seg"><button data-k="logo" data-v="seal">Round seal</button><button data-k="logo" data-v="khanda">Khanda</button></span></span>
     <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
+    <span class="grp"><small>Menu</small><span class="seg"><button data-k="menu" data-v="top">Top</button><button data-k="menu" data-v="side">Side</button></span></span>
     <span class="grp"><small>Top bar</small><span class="seg"><button data-k="top" data-v="over">Over photo</button><button data-k="top" data-v="band">Damask band</button></span></span>
     <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
@@ -426,14 +464,26 @@
   document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
+  // keep the menu pinned at the top once the page scrolls past it
+  const hdr=document.querySelector('header'), wrap=document.querySelector('.hero-wrap');
+  function onScroll(){
+    const side=document.body.classList.contains('menu-side');
+    const stuck=!side && scrollY > wrap.offsetTop;
+    if(stuck && !document.body.classList.contains('stuck')) wrap.style.setProperty('--hh',hdr.offsetHeight+'px');
+    document.body.classList.toggle('stuck',stuck);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'left',top:'over',layout:'side',fit:'fill',bd:'photo',pat:'off',pp:'off',photo:'auto'};
+  const defs={logo:'seal',header:'left',menu:'top',top:'over',layout:'side',fit:'fill',bd:'photo',pat:'off',pp:'off',photo:'auto'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
     document.body.classList.toggle('logo-khanda',st.logo==='khanda');
     document.body.classList.toggle('hdr-center',st.header==='center');
     document.body.classList.toggle('top-band',st.top==='band');
+    document.body.classList.toggle('menu-side',st.menu==='side');
+    onScroll();
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.body.classList.toggle('pat-on',st.pat==='on');
