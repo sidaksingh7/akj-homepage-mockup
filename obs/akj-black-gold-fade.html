@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AKJ.Org – OBS Lower Third, Black &amp; Gold Fade</title>
+<!--
+  Black and gold fade with a curved gold line, same layout as the Darbar-e-Khalsa v3 bar. OBS Browser Source: 1920 x 1080 (it also scales to other widths).
+  Optional URL settings (after ?, joined with &):
+    en=...   top line      msg=...   bottom line
+    live=0   hides the "LIVE:" in front of the top line (for recordings)
+-->
+<style>
+@font-face{font-family:'GHP Full Demi';src:url(fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
+@font-face{font-family:Marcellus;src:url(fonts/Marcellus-Regular.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/Montserrat-600.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(fonts/Montserrat-700.woff2)}
+:root{--navy:11,22,48;--royal:19,41,75;--gold-light:#f0c567;--crimson:#b3262d;--gold:#b08a4e;--beige:#e6b450;--cream:#f0c567;--white:#fff}
+html{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;background:transparent;overflow:hidden;transform-origin:0 100%}
+
+.band{position:absolute;left:0;right:0;bottom:0;height:340px;
+  background:linear-gradient(to top,rgba(6,5,3,.96) 0%,rgba(10,8,5,.91) 36%,rgba(14,11,6,.75) 52%,rgba(16,12,6,.42) 70%,rgba(16,12,6,.14) 87%,rgba(16,12,6,0) 100%);
+  animation:in .7s ease-out both}
+/* curved gold divider between logo and text, rising from the bottom edge */
+.band::after{content:'';position:absolute;left:236px;bottom:0;width:64px;height:190px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%22190%22%20viewBox%3D%220%200%2064%20190%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e6b450%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23e6b450%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6b450%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M12%20190%20Q%2060%2095%2012%206%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") no-repeat;filter:drop-shadow(0 0 3px rgba(0,0,0,.55))}
+.logo{position:absolute;left:36px;bottom:10px;width:196px;filter:drop-shadow(0 0 2px rgba(0,0,0,.55)) drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.rows{position:absolute;left:312px;right:56px;bottom:0;height:150px;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;height:74px}
+.row1{border-bottom:1px solid rgba(230,180,80,.5)}
+.slash{flex:none;width:10px;height:38px;background:var(--beige);transform:skewX(-22deg);border-radius:1px;margin-right:22px;opacity:.9}
+.en{flex:0 1 auto;min-width:0;font:400 40px/1.3 Marcellus,serif;padding-bottom:2px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.en b{font:700 30px/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--cream);margin-right:14px}
+.clock{margin-left:auto;display:flex;align-items:center;flex:none;padding-left:30px;
+  font:600 27px/1 Montserrat,sans-serif;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.clock .slash{margin:0 20px 0 24px;height:32px}
+.msg{font:400 33px/1.3 Marcellus,serif;color:#f7e7c1;white-space:nowrap;padding-left:32px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.en i{font-style:normal;color:var(--gold-light)}
+.msg b{font-weight:400;color:var(--beige)}
+
+@keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <img class="logo" src="../seal.png" alt="Akhand Kirtani Jatha">
+  <div class="rows">
+    <div class="row row1">
+      <span class="slash"></span>
+      <span class="en" id="en">Toronto Dec. 2026 Akhand Keertan Smaagam <i>- (AKJ.Org)</i></span>
+      <div class="clock">
+        <span id="date"></span>
+        <span class="slash"></span>
+        <span id="time"></span>
+      </div>
+    </div>
+    <div class="row row2">
+      <span class="msg" id="msg">Live Toronto Akhand Keertan Smaagam in loving memory of Maataa Gujar Kaur Jee, Chaar Saahebzaade and Shaheed Soormey <b>(AKJ.Org)</b></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const enEl = document.getElementById('en');
+if (p.get('en')) enEl.textContent = p.get('en');
+if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
+const msgEl = document.getElementById('msg');
+if (p.get('msg')) msgEl.textContent = p.get('msg');
+
+const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
+function tick() {
+  const d = new Date();
+  const wd = d.toLocaleDateString('en-US', { weekday: 'short' });
+  const dm = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  dateEl.textContent = `${wd}, ${dm}`;
+  timeEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+tick();
+setInterval(tick, 1000);
+
+// Shrink a line only when its text is too long for its row.
+function shrink(el, max) {
+  const row = el.parentElement, last = row.lastElementChild;
+  for (let s = max; s > 16; s--) {
+    el.style.fontSize = s + 'px';
+    if (el.scrollWidth <= el.clientWidth + 1 && last.offsetLeft + last.offsetWidth <= row.offsetLeft + row.offsetWidth) break;
+  }
+}
+document.fonts.ready.then(() => { shrink(enEl, 40); shrink(msgEl, 33); });
+
+// Fit the 1920-wide design to whatever width the OBS source is set to, pinned to the bottom.
+function fit() { document.body.style.transform = `scale(${innerWidth / 1920})`; }
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
