@@ -6,8 +6,9 @@
 <!--
   Black and gold fade with a curved gold line, same layout as the Darbar-e-Khalsa v3 bar. OBS Browser Source: 1920 x 1080 (it also scales to other widths).
   Optional URL settings (after ?, joined with &):
-    en=...   top line      msg=...   bottom line
+    en=...   top line      msg=...   fixed bottom line instead of the rotating messages in ticker.js
     live=0   hides the red dot and "LIVE:" in front of the top line (for recordings)
+    show=N       freeze the bottom line on one message (0 is the first)
 -->
 <style>
 @font-face{font-family:'GHP Full Demi';src:url(fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
@@ -59,7 +60,7 @@ body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;backg
       </div>
     </div>
     <div class="row row2">
-      <span class="msg" id="msg">Live Toronto Akhand Keertan Smaagam in loving memory of Maataa Gujar Kaur Jee, Chaar Saahebzaade and Shaheed Soormey <b>(AKJ.Org)</b></span>
+      <span class="msg" id="msg"></span>
     </div>
   </div>
 </div>
@@ -70,8 +71,6 @@ const enEl = document.getElementById('en');
 if (p.get('en')) enEl.textContent = p.get('en');
 if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
 else document.getElementById('dot').remove();
-const msgEl = document.getElementById('msg');
-if (p.get('msg')) msgEl.textContent = p.get('msg');
 
 const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
 function tick() {
@@ -92,12 +91,13 @@ function shrink(el, max) {
     if (el.scrollWidth <= el.clientWidth + 1 && last.offsetLeft + last.offsetWidth <= row.offsetLeft + row.offsetWidth) break;
   }
 }
-document.fonts.ready.then(() => { shrink(enEl, 40); shrink(msgEl, 33); });
+document.fonts.ready.then(() => { shrink(enEl, 40); });
 
 // Fit the 1920-wide design to whatever width the OBS source is set to, pinned to the bottom.
 function fit() { document.body.style.transform = `scale(${innerWidth / 1920})`; }
 fit();
 addEventListener('resize', fit);
 </script>
+<script src="ticker.js"></script>
 </body>
 </html>
