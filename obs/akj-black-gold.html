@@ -20,18 +20,17 @@ html{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
 body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 100%}
 .band{position:absolute;left:0;right:0;bottom:0;height:176px;
   text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6);animation:in .7s ease-out both}
-/* Bar background, with a round hole where the logo circle sits so the two see-through layers don't stack. */
-.bg{position:absolute;inset:0;
-  background:linear-gradient(to right,#b98426,#ffe2a0 50%,#b98426) top/100% 3px no-repeat,
-    linear-gradient(transparent 98px,rgba(255,223,148,.4) 98px 99px,rgba(0,0,0,.35) 99px),
-    linear-gradient(to right,rgba(8,7,5,.86),rgba(20,16,9,.76) 50%,rgba(8,7,5,.84));
-  -webkit-mask:radial-gradient(circle at 146px 50px,transparent 119px,#000 120px);mask:radial-gradient(circle at 146px 50px,transparent 119px,#000 120px)}
+/* Soft colour fade with no hard edge, and a round hole where the logo circle sits so the two see-through layers don't stack. */
+.bg{position:absolute;left:0;right:0;bottom:0;height:340px;
+  background:linear-gradient(to top,rgba(6,5,3,.96) 0%,rgba(14,11,6,.92) 32%,rgba(40,29,10,.78) 50%,rgba(112,80,26,.46) 68%,rgba(204,158,70,.18) 86%,rgba(230,190,110,0) 100%);
+  -webkit-mask:radial-gradient(circle at 146px 214px,transparent 119px,#000 120px);mask:radial-gradient(circle at 146px 214px,transparent 119px,#000 120px)}
 .logo{position:absolute;left:26px;bottom:6px;width:240px;height:240px;box-sizing:border-box;border-radius:50%;
   display:flex;align-items:center;justify-content:center;border:4px solid rgba(226,178,84,.92);
   background:radial-gradient(circle,rgba(8,7,5,.88),rgba(20,16,9,.76))}
 .logo img{height:196px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .logo.khanda img{height:172px;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .rows{position:absolute;left:266px;right:0;top:3px;bottom:0}
+.rows::before{content:"";position:absolute;left:30px;right:48px;bottom:78px;height:1px;background:rgba(255,223,148,.45)}
 .row{display:flex;align-items:center;padding:0 48px 0 30px;white-space:nowrap}
 .row1{height:95px}
 .row2{height:78px}
