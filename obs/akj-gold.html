@@ -11,6 +11,7 @@
     logo=khanda  uses the AKJ khanda logo instead of the round seal
     show=N       freeze the bottom line on one message (0 is the first)
 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600&display=block">
 <style>
 @font-face{font-family:'GHP Full Demi';src:url(fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
 @font-face{font-family:Marcellus;src:url(fonts/Marcellus-Regular.woff2)}
@@ -21,16 +22,16 @@ html{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
 body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 100%}
 .band{position:absolute;left:0;right:0;bottom:0;height:176px;
   text-shadow:0 1px 3px rgba(35,17,0,.95),0 0 10px rgba(35,17,0,.6);animation:in .7s ease-out both}
-/* Soft colour fade with no hard edge, and a round hole where the logo circle sits so the two see-through layers don't stack. */
+/* Soft colour fade with no hard edge. */
 .bg{position:absolute;left:0;right:0;bottom:0;height:340px;
-  background:linear-gradient(to top,rgba(84,50,4,.95) 0%,rgba(116,72,8,.9) 28%,rgba(150,98,16,.78) 48%,rgba(196,142,46,.48) 67%,rgba(236,196,112,.19) 85%,rgba(250,224,160,0) 100%);
-  -webkit-mask:radial-gradient(circle at 146px 214px,transparent 119px,#000 120px);mask:radial-gradient(circle at 146px 214px,transparent 119px,#000 120px)}
-.logo{position:absolute;left:26px;bottom:6px;width:240px;height:240px;box-sizing:border-box;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,226,160,.8);
-  background:radial-gradient(circle,rgba(112,68,4,.8),rgba(140,88,8,.62))}
-.logo img{height:196px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.logo.khanda img{height:172px;filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.rows{position:absolute;left:266px;right:0;top:3px;bottom:0}
+  background:linear-gradient(to top,rgba(84,50,4,.95) 0%,rgba(116,72,8,.9) 28%,rgba(150,98,16,.78) 48%,rgba(196,142,46,.48) 67%,rgba(236,196,112,.19) 85%,rgba(250,224,160,0) 100%)}
+.logo{position:absolute;left:36px;bottom:10px;width:196px;height:196px;display:flex;align-items:center;justify-content:center}
+.logo img{height:196px;filter:drop-shadow(0 0 2px rgba(35,17,0,.55)) drop-shadow(0 3px 10px rgba(35,17,0,.6))}
+.logo.khanda img{height:180px;filter:brightness(0) invert(1) drop-shadow(0 3px 10px rgba(35,17,0,.6))}
+/* curved gold line between the logo and the text */
+.band::after{content:'';position:absolute;left:236px;bottom:0;width:64px;height:190px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%22190%22%20viewBox%3D%220%200%2064%20190%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe2a0%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23ffe2a0%22%20stop-opacity%3D%221%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe2a0%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M12%20190%20Q%2060%2095%2012%206%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") no-repeat;filter:drop-shadow(0 0 3px rgba(0,0,0,.55))}
+.rows{position:absolute;left:282px;right:0;top:3px;bottom:0}
 .rows::before{content:"";position:absolute;left:30px;right:48px;bottom:78px;height:1px;background:rgba(255,223,148,.45)}
 .row{display:flex;align-items:center;padding:0 48px 0 30px;white-space:nowrap}
 .row1{height:95px}
@@ -38,13 +39,13 @@ body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;overf
 .live{flex:none;display:flex;align-items:center;font:700 23px/1 Montserrat,sans-serif;letter-spacing:.16em;color:#fff;
   padding-right:22px;margin-right:26px;border-right:1px solid rgba(255,223,148,.5);height:44px}
 .dot{width:16px;height:16px;border-radius:50%;background:#ff3b30;margin:0 16px 0 6px;animation:pulse 2s ease-in-out infinite}
-.en{font:400 40px/1.3 Marcellus,'GHP Full Demi',serif;color:#fff}
-.en i,.msg b{font-style:normal;font-weight:400;color:var(--gold-light)}
+.en{font:600 40px/1.3 Lora,Marcellus,'GHP Full Demi',serif;color:#fff}
+.en i,.msg b{font-style:normal;font-weight:inherit;color:var(--gold-light)}
 .clock{margin-left:auto;flex:none;display:flex;align-items:center;padding-left:30px;font:600 25px/1 Montserrat,sans-serif;
   color:var(--cream);font-variant-numeric:tabular-nums}
 #time{font-weight:700;font-size:30px;color:#fff}
 .gem{width:11px;height:11px;background:var(--gold);transform:rotate(45deg);margin:0 22px}
-.msg{font:400 33px/1.3 Marcellus,'GHP Full Demi',serif;color:var(--cream)}
+.msg{font:600 33px/1.3 Lora,Marcellus,'GHP Full Demi',serif;color:var(--cream)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(255,59,48,.38)}50%{box-shadow:0 0 0 9px rgba(255,59,48,.14)}}
 @keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 </style>
